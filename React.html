@@ -1,0 +1,35 @@
+import Image from "next/image";
+
+export default function Home() {
+  // JSON object with student details
+  const student = {
+    name: "Deeti Saicharan",
+    roll: "21A91A05G7",
+    department: "CSE",
+    image: "/profile.jpg"   // Put an image named profile.jpg inside /public folder
+  };
+
+  return (
+    <div style={{
+      maxWidth: "350px",
+      margin: "40px auto",
+      padding: "20px",
+      border: "1px solid #ccc",
+      borderRadius: "10px",
+      textAlign: "center",
+      fontFamily: "Arial"
+    }}>
+      <Image 
+        src={student.image} 
+        width={150} 
+        height={150} 
+        alt="Profile"
+        style={{ borderRadius: "50%" }}
+      />
+
+      <h2>{student.name}</h2>
+      <p><strong>Roll No:</strong> {student.roll}</p>
+      <p><strong>Department:</strong> {student.department}</p>
+    </div>
+  );
+}
